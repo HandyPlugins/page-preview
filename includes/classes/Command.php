@@ -115,7 +115,7 @@ class Command extends WP_CLI_Command {
 
 				// The result set shrinks as previews are created, so stay on the first page and skip posts already tried.
 				$query_args['paged']        = 1;
-				$query_args['post__not_in'] = $processed_ids;
+				$query_args['post__not_in'] = $processed_ids; // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- CLI only, bounded by posts already handled in this run.
 			}
 
 			$query = new \WP_Query( $query_args );
