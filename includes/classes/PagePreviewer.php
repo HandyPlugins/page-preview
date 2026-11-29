@@ -373,8 +373,10 @@ class PagePreviewer {
 
 		$response_data = json_decode( wp_remote_retrieve_body( $response ), true );
 
-		if ( ! $response_data['success'] ) {
-			return new WP_Error( 'service_error', $response_data['message'] );
+		if ( empty( $response_data['success'] ) ) {
+			$error_message = ! empty( $response_data['message'] ) ? $response_data['message'] : esc_html__( 'Unexpected response from the screenshot service', 'page-preview' );
+
+			return new WP_Error( 'service_error', $error_message );
 		}
 
 		$upload_path = get_preview_base_dir();
@@ -386,7 +388,7 @@ class PagePreviewer {
 			$filesystem->mkdir( $upload_path, 0755, true );
 		}
 
-		$images       = $response_data['images'];
+		$images       = ! empty( $response_data['images'] ) && is_array( $response_data['images'] ) ? $response_data['images'] : [];
 		$preview_urls = [];
 
 		foreach ( $images as $size => $image_data ) {
