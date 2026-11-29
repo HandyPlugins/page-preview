@@ -37,8 +37,15 @@ function get_settings() {
 		$settings = get_option( SETTING_OPTION, [] );
 	}
 
+	$saved_settings = $settings;
+
 	// Merge settings with defaults, ensuring new additions and nested arrays are included
 	$settings = array_replace_recursive( $defaults, $settings );
+
+	// The post type list is a selection, not a structure to merge; an empty selection must stay empty.
+	if ( isset( $saved_settings['post_types'] ) && is_array( $saved_settings['post_types'] ) ) {
+		$settings['post_types'] = $saved_settings['post_types'];
+	}
 
 	return $settings;
 }

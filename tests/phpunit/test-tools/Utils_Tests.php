@@ -73,6 +73,24 @@ class Utils_Tests extends Base\TestCase {
 	}
 
 	/**
+	 * Test get_settings keeps the saved post type list as is instead of merging it with the defaults
+	 */
+	public function test_get_settings_keeps_saved_post_types() {
+		if ( ! defined( 'PAGE_PREVIEW_IS_NETWORK' ) ) {
+			define( 'PAGE_PREVIEW_IS_NETWORK', false );
+		}
+
+		WP_Mock::userFunction( 'get_option' )
+			->once()
+			->with( 'page_preview_settings', [] )
+			->andReturn( [ 'post_types' => [] ] );
+
+		$settings = \PagePreview\Utils\get_settings();
+
+		$this->assertSame( [], $settings['post_types'] );
+	}
+
+	/**
 	 * Test get_screenshot_endpoint returns constant value
 	 */
 	public function test_get_screenshot_endpoint_returns_constant() {
