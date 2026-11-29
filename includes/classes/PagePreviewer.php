@@ -326,6 +326,10 @@ class PagePreviewer {
 		$post                 = get_post( $post_id );
 		$supported_post_types = $settings['post_types'];
 
+		if ( ! $post ) {
+			return new WP_Error( 'post_not_found', esc_html__( 'Post not found', 'page-preview' ) );
+		}
+
 		if ( ! in_array( $post->post_type, $supported_post_types, true ) ) {
 			return new WP_Error( 'invalid_post_type', esc_html__( 'Invalid post type', 'page-preview' ) );
 		}
