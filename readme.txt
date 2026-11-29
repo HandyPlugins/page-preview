@@ -4,7 +4,7 @@ Tags:              page preview, preview, screenshot, page screenshot
 Requires at least: 6.0
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.2.1
+Stable tag:        1.2.2
 License:           GPLv2 or later
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 Donate link:       https://handyplugins.co/donate/
@@ -103,6 +103,17 @@ Yes, to ensure optimal performance and server stability, our service supports th
 4. CLI command for managing screenshots.
 
 == Changelog ==
+
+= 1.2.2 (November 29, 2026) =
+* [Fixed] `wp page-preview create --only-missing` skipped about half of the posts.
+* [Fixed] `--rate-limit=0` crashed the CLI command; it now disables throttling.
+* [Fixed] PHP warnings when the screenshot service returns an unexpected response.
+* [Fixed] PHP warning for queued previews of deleted posts.
+* [Fixed] Unchecking all post types in the settings re-enabled pages.
+* [Fixed] The version check ran the install routine on every request on network-activated sites.
+* [Improved] Settings can only be saved or reset by users who can access the settings page.
+* Tested with WP 7.2
+* Dependency updates.
 
 = 1.2.1 (August 19, 2026) =
 * Tested with WP 7.1
