@@ -7,6 +7,10 @@ if ( ! defined( 'PAGE_PREVIEW' ) ) {
 	define( 'PAGE_PREVIEW', __DIR__ . '/' );
 }
 
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', __DIR__ . '/' );
+}
+
 // Place any additional bootstrapping requirements here for PHP Unit.
 if ( ! defined( 'WP_LANG_DIR' ) ) {
 	define( 'WP_LANG_DIR', 'lang_dir' );
