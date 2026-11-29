@@ -47,7 +47,9 @@ class Install {
 			return;
 		}
 
-		if ( version_compare( get_option( DB_VERSION_OPTION ), PAGE_PREVIEW_DB_VERSION, '<' ) ) {
+		$db_version = PAGE_PREVIEW_IS_NETWORK ? get_site_option( DB_VERSION_OPTION ) : get_option( DB_VERSION_OPTION );
+
+		if ( version_compare( $db_version, PAGE_PREVIEW_DB_VERSION, '<' ) ) {
 			$this->install();
 			/**
 			 * Fires after plugin update.
