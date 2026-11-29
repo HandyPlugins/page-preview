@@ -347,6 +347,10 @@ function save_settings() {
 		return;
 	}
 
+	if ( ! current_user_can( apply_filters( 'page_preview_admin_menu_cap', 'manage_options' ) ) ) {
+		return;
+	}
+
 	$nonce = filter_input( INPUT_POST, 'page_preview_settings', FILTER_SANITIZE_SPECIAL_CHARS );
 	if ( wp_verify_nonce( $nonce, 'page_preview_settings' ) ) {
 
