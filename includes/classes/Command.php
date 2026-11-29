@@ -39,7 +39,7 @@ class Command extends WP_CLI_Command {
 	 *    Generate previews only for posts that do not already have one.
 	 *
 	 * [--rate-limit=<rate_limit>]
-	 *    Specify the number of requests allowed per 10 minute window. Default is 100.
+	 *    Specify the number of requests allowed per 10 minute window. Default is 100. Use 0 to disable throttling.
 	 *
 	 * [--network-wide=<number_of_sites>]
 	 *    Process specified number of sites on a multisite network. 0 for all sites.
@@ -86,7 +86,7 @@ class Command extends WP_CLI_Command {
 	private function process_site( $args, $assoc_args ) {
 		$paged      = 1;
 		$rate_limit = isset( $assoc_args['rate-limit'] ) ? (int) $assoc_args['rate-limit'] : 100; // Default rate limit
-		$sleep_time = ( 10 * 60 ) / $rate_limit; // Calculate sleep time based on rate limit
+		$sleep_time = $rate_limit > 0 ? (int) ceil( ( 10 * 60 ) / $rate_limit ) : 0; // Whole seconds; sleep() takes an int.
 		$batch_size = isset( $assoc_args['per-page'] ) ? (int) $assoc_args['per-page'] : 100;
 		$settings   = \PagePreview\Utils\get_settings();
 		$post_types = $settings['post_types'];
@@ -138,7 +138,9 @@ class Command extends WP_CLI_Command {
 			}
 
 			$paged ++; // Increment the page number for the next batch.
-			sleep( $sleep_time ); // Adjusted sleep time based on rate limit.
+			if ( $sleep_time ) {
+				sleep( $sleep_time ); // Adjusted sleep time based on rate limit.
+			}
 		}
 	}
 
