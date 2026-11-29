@@ -95,6 +95,8 @@ class Command extends WP_CLI_Command {
 			$post_types = explode( ',', $assoc_args['post_type'] );
 		}
 
+		$processed_ids = [];
+
 		while ( true ) {
 			$query_args = [
 				'post_type'      => $post_types,
@@ -110,6 +112,10 @@ class Command extends WP_CLI_Command {
 						'compare' => 'NOT EXISTS',
 					],
 				];
+
+				// The result set shrinks as previews are created, so stay on the first page and skip posts already tried.
+				$query_args['paged']        = 1;
+				$query_args['post__not_in'] = $processed_ids;
 			}
 
 			$query = new \WP_Query( $query_args );
@@ -118,6 +124,7 @@ class Command extends WP_CLI_Command {
 			}
 
 			foreach ( $query->posts as $post ) {
+				$processed_ids[] = $post->ID;
 				WP_CLI::log( "Create preview for post: {$post->ID}" );
 				$result = PagePreviewer::generate_preview_image( $post->ID );
 				if ( is_wp_error( $result ) ) {
